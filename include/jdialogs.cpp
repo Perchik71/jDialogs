@@ -564,8 +564,9 @@ namespace perchik71
 			else
 			{
 				HDC hDC = GetDC(GetDesktopWindow());
+				// always measure at 96 DPI, Windows scales the dialog itself
 				HFONT hFont = CreateFontA(
-					-MulDiv(_fsize, GetDeviceCaps(hDC, LOGPIXELSY), 72),
+					-MulDiv(_fsize, 96, 72),
 					0, 0, 0, _weight, _italic, 0, 0, DEFAULT_CHARSET,
 					0, 0, CLEARTYPE_QUALITY, DEFAULT_PITCH,
 					_face.c_str());
@@ -608,8 +609,9 @@ namespace perchik71
 			else
 			{
 				HDC hDC = GetDC(GetDesktopWindow());
+				// always measure at 96 DPI, Windows scales the dialog itself
 				HFONT hFont = CreateFontW(
-					-MulDiv(_fsize, GetDeviceCaps(hDC, LOGPIXELSY), 72),
+					-MulDiv(_fsize, 96, 72),
 					0, 0, 0, _weight, _italic, 0, 0, DEFAULT_CHARSET,
 					0, 0, CLEARTYPE_QUALITY, DEFAULT_PITCH,
 					_face.c_str());
